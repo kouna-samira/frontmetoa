@@ -1,0 +1,168 @@
+<div class="page">
+
+  <!-- Toast -->
+  <div class="toast" *ngIf="message"
+       [ngClass]="{
+         'toast-success': messageType === 'success',
+         'toast-error':   messageType === 'error',
+         'toast-info':    messageType === 'info'
+       }">
+    <span>{{ messageType === 'success' ? '✅' : '❌' }}</span>
+    <span>{{ message }}</span>
+    <button (click)="message = ''">×</button>
+  </div>
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" width="36" height="36">
+            <defs>
+              <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#7c3aed"/>
+                <stop offset="100%" style="stop-color:#e91e8c"/>
+              </linearGradient>
+            </defs>
+            <text x="4" y="48" font-size="52" font-weight="900"
+                  fill="url(#lg)">M</text>
+          </svg>
+        </div>
+        <span class="logo-text">METOA</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" routerLink="/reservations">
+          <span>📅</span> Réservations
+        </a>
+        <a class="nav-item" routerLink="/reservations/ajouter">
+          <span>➕</span> Nouvelle réservation
+        </a>
+        <a class="nav-item" routerLink="/trajets">
+          <span>🚌</span> Trajets
+        </a>
+        <a class="nav-item" routerLink="/clients">
+          <span>👥</span> Clients
+        </a>
+        <a class="nav-item" routerLink="/paiements">
+          <span>💳</span> Paiements
+        </a>
+        <a class="nav-item nav-deconnexion" routerLink="/login">
+          <span>🚪</span> Déconnexion
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Contenu -->
+    <main class="main">
+      <div class="main-header">
+        <div>
+          <h2 class="main-title">Modifier la Réservation</h2>
+          <p class="main-sub">Modifiez les informations de la réservation.</p>
+        </div>
+      </div>
+
+      <!-- Spinner -->
+      <div class="spinner-wrap" *ngIf="loading">
+        <div class="spinner"></div>
+        <p class="spinner-text">Chargement...</p>
+      </div>
+
+      <div class="card" *ngIf="!loading">
+        <div class="card-header">
+          <span class="card-icon">✏️</span>
+          <h3 class="card-title">Informations de la réservation</h3>
+        </div>
+
+        <!-- APPROCHE 2 : Reactive Form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+          <!-- Client -->
+          <div class="field">
+            <label>Client</label>
+            <select formControlName="clientId"
+                    [class.input-error]="f['clientId'].invalid && f['clientId'].touched">
+              <option value="">Sélectionner un client</option>
+              <option *ngFor="let c of clients" [value]="c.idclient">
+                {{ c.prenom }} {{ c.nom }}
+              </option>
+            </select>
+            <span class="field-error"
+                  *ngIf="f['clientId'].invalid && f['clientId'].touched">
+              ⚠ Veuillez sélectionner un client
+            </span>
+          </div>
+
+          <!-- Trajet -->
+          <div class="field">
+            <label>Trajet</label>
+            <select formControlName="trajetId"
+                    [class.input-error]="f['trajetId'].invalid && f['trajetId'].touched">
+              <option value="">Sélectionner un trajet</option>
+              <option *ngFor="let t of trajets" [value]="t.idTrajet">
+                {{ t.depart }} → {{ t.destination }} — {{ t.prix | number }} FCFA
+              </option>
+            </select>
+            <span class="field-error"
+                  *ngIf="f['trajetId'].invalid && f['trajetId'].touched">
+              ⚠ Veuillez sélectionner un trajet
+            </span>
+          </div>
+
+          <!-- Nombre de places -->
+          <div class="field">
+            <label>Nombre de places</label>
+            <input type="number"
+                   formControlName="nombrePlaces"
+                   [class.input-error]="f['nombrePlaces'].invalid && f['nombrePlaces'].touched" />
+            <span class="field-error"
+                  *ngIf="f['nombrePlaces'].invalid && f['nombrePlaces'].touched">
+              <span *ngIf="f['nombrePlaces'].errors?.['required']">
+                ⚠ Champ obligatoire
+              </span>
+              <span *ngIf="f['nombrePlaces'].errors?.['min']">
+                ⚠ Minimum 1 place
+              </span>
+              <span *ngIf="f['nombrePlaces'].errors?.['max']">
+                ⚠ Maximum 10 places
+              </span>
+            </span>
+          </div>
+
+          <!-- Statut -->
+          <div class="field">
+            <label>Statut</label>
+            <select formControlName="statut"
+                    [class.input-error]="f['statut'].invalid && f['statut'].touched">
+              <option value="">Choisir un statut</option>
+              <option value="Confirmée">Confirmée</option>
+              <option value="En attente">En attente</option>
+              <option value="Annulée">Annulée</option>
+            </select>
+            <span class="field-error"
+                  *ngIf="f['statut'].invalid && f['statut'].touched">
+              ⚠ Veuillez choisir un statut
+            </span>
+          </div>
+
+          <!-- Prix estimé -->
+          <div class="field" *ngIf="prixEstime > 0">
+            <label>Prix estimé</label>
+            <div class="prix-box">{{ prixEstime | number }} FCFA</div>
+          </div>
+
+          <!-- Boutons -->
+          <div class="btn-row">
+            <button type="submit" class="btn-gradient" [disabled]="loading">
+              Enregistrer
+            </button>
+            <a class="btn-secondary" routerLink="/reservations">
+              Annuler
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </main>
+  </div>
+</div>

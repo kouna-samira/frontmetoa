@@ -1,0 +1,316 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0d0d1a;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+:root {
+  --metoa-pink:     #e91e8c;
+  --metoa-purple:   #7c3aed;
+  --metoa-gradient: linear-gradient(90deg, #e91e8c, #7c3aed);
+  --metoa-bg:       #0d0d1a;
+  --metoa-card:     #13132a;
+  --metoa-card2:    #1a1a35;
+  --metoa-border:   #2a2a4a;
+  --metoa-muted:    #8b8ba8;
+  --metoa-sub:      #c4c4e0;
+}
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #0f0f22;
+  border-right: 1px solid var(--metoa-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.sidebar-logo {
+  padding: 20px;
+  border-bottom: 1px solid var(--metoa-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-text {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 2px;
+  background: var(--metoa-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+.nav-link-metoa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: var(--metoa-muted);
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+  transition: all .2s;
+}
+.nav-link-metoa:hover {
+  color: var(--metoa-sub);
+  background: #ffffff08;
+}
+.nav-link-metoa.active {
+  color: var(--metoa-pink);
+  background: #e91e8c15;
+  border-left-color: var(--metoa-pink);
+  font-weight: 600;
+}
+.nav-link-metoa.deconnexion { margin-top: auto; }
+.nav-link-metoa.deconnexion:hover { color: #f87171; }
+
+.main-content {
+  flex: 1;
+  padding: 28px 32px;
+  background: var(--metoa-bg);
+  min-height: 100vh;
+}
+
+.page-title { color: #fff; font-weight: 800; font-size: 22px; margin: 0; }
+.page-sub   { color: var(--metoa-muted); font-size: 13px; margin: 4px 0 0; }
+
+.metoa-card {
+  background: var(--metoa-card);
+  border: 1px solid var(--metoa-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.btn-metoa {
+  background: var(--metoa-gradient);
+  border: none;
+  color: #fff !important;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity .2s;
+}
+.btn-metoa:hover    { opacity: 0.9; }
+.btn-metoa:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-metoa-outline {
+  background: transparent;
+  border: 1px solid var(--metoa-border);
+  color: var(--metoa-sub);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all .2s;
+}
+.btn-metoa-outline:hover {
+  border-color: var(--metoa-pink);
+  color: var(--metoa-pink);
+}
+
+.metoa-input {
+  background: var(--metoa-card2) !important;
+  border: 1px solid var(--metoa-border) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+  font-size: 13px !important;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+.metoa-input:focus {
+  border-color: var(--metoa-pink) !important;
+  box-shadow: none !important;
+}
+.metoa-input.is-invalid { border-color: #ef4444 !important; }
+.metoa-input option { background: var(--metoa-card2); }
+
+.metoa-label {
+  color: var(--metoa-sub);
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: block;
+}
+.metoa-error {
+  color: #f87171;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+.prix-box {
+  background: var(--metoa-card2);
+  border: 1px solid var(--metoa-border);
+  color: var(--metoa-pink);
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.metoa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.metoa-table thead tr { border-bottom: 1px solid var(--metoa-border); }
+.metoa-table th {
+  color: var(--metoa-muted);
+  font-weight: 600;
+  padding: 12px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.metoa-table tbody tr {
+  border-bottom: 1px solid #2a2a4a18;
+  transition: background .15s;
+}
+.metoa-table tbody tr:hover { background: #ffffff05; }
+.metoa-table td { padding: 12px 14px; vertical-align: middle; }
+
+.badge-confirmed {
+  background: #14532d; color: #4ade80;
+  border: 1px solid #22c55e;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+}
+.badge-pending {
+  background: #451a03; color: #fbbf24;
+  border: 1px solid #f59e0b;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+}
+.badge-cancelled {
+  background: #450a0a; color: #f87171;
+  border: 1px solid #ef4444;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+}
+
+.avatar-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+  flex-shrink: 0;
+}
+
+.metoa-toast {
+  position: fixed; top: 24px; right: 24px; z-index: 9999;
+  padding: 14px 20px; border-radius: 10px; font-size: 14px;
+  font-weight: 600; display: flex; align-items: center;
+  gap: 10px; max-width: 340px;
+  box-shadow: 0 4px 24px #00000066;
+  animation: slideIn .3s ease;
+}
+.metoa-toast button {
+  margin-left: auto; background: transparent;
+  border: none; cursor: pointer; font-size: 20px; color: inherit;
+}
+.toast-success { background:#14532d; border:1px solid #22c55e; color:#4ade80; }
+.toast-error   { background:#450a0a; border:1px solid #ef4444; color:#f87171; }
+.toast-info    { background:#1e3a5f; border:1px solid #3b82f6; color:#93c5fd; }
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(60px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.metoa-spinner {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px; gap: 12px;
+}
+.spinner-ring {
+  width: 48px; height: 48px;
+  border: 4px solid var(--metoa-border);
+  border-top: 4px solid var(--metoa-pink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.spinner-txt { color: var(--metoa-muted); font-size: 13px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.metoa-modal-overlay {
+  position: fixed; inset: 0; background: #00000099;
+  display: flex; align-items: center;
+  justify-content: center; z-index: 500;
+}
+.metoa-modal {
+  background: var(--metoa-card);
+  border: 1px solid var(--metoa-border);
+  border-radius: 16px; padding: 36px 32px;
+  max-width: 420px; width: 90%; text-align: center;
+}
+
+.detail-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 13px 0;
+  border-bottom: 1px solid #2a2a4a22;
+}
+.detail-label { color: var(--metoa-muted); font-size: 14px; min-width: 150px; }
+.detail-val   { color: #fff; font-size: 14px; }
+.detail-prix  { color: var(--metoa-pink); font-weight: 700; font-size: 15px; }
+
+.suggestion-card {
+  background: var(--metoa-card2);
+  border: 1px solid var(--metoa-border);
+  border-radius: 10px; padding: 16px;
+}
+.suggestion-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid #2a2a4a33;
+  font-size: 13px;
+}
+.suggestion-row span:first-child { color: var(--metoa-muted); }
+.suggestion-row span:last-child  { color: #fff; font-weight: 600; }
+
+@media (max-width: 991px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--metoa-border);
+  }
+  .sidebar-nav {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .nav-link-metoa {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-link-metoa.active {
+    border-left: none;
+    border-bottom-color: var(--metoa-pink);
+  }
+  .nav-link-metoa.deconnexion { margin-top: 0; }
+  .main-content { padding: 16px; }
+}
+
+@media (max-width: 576px) {
+  .metoa-modal { padding: 24px 16px; }
+  .page-title  { font-size: 18px; }
+  .metoa-table { font-size: 12px; }
+}

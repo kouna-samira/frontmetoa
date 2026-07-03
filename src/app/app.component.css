@@ -1,0 +1,213 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  background: #0d0d1a;
+  border-bottom: 1px solid #2a2a4a;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-name {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #7c3aed, #e91e8c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.navbar-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.navbar-links a {
+  color: #8b8ba8;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: color .2s;
+  border-bottom: 2px solid transparent;
+}
+.navbar-links a:hover { color: #fff; }
+.navbar-links a.nav-active {
+  color: #e91e8c;
+  border-bottom-color: #e91e8c;
+  font-weight: 600;
+}
+
+/* ===== HOME ===== */
+.home {
+  background: #0d0d1a;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 60%, #0d0d1a 100%);
+  padding: 60px 48px;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 50%;
+  background: radial-gradient(ellipse at right, #e91e8c22 0%, transparent 70%),
+              radial-gradient(ellipse at right top, #7c3aed22 0%, transparent 60%);
+}
+.hero::after {
+  content: '🚗';
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 120px;
+  opacity: 0.12;
+  filter: grayscale(0.3);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+  margin: 0 0 16px;
+}
+.hero-brand {
+  background: linear-gradient(90deg, #e91e8c, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-content p {
+  color: #c4c4e0;
+  font-size: 16px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.btn-reserver {
+  background: linear-gradient(90deg, #e91e8c, #7c3aed);
+  color: #fff !important;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+  display: inline-block;
+  transition: opacity .2s, transform .2s;
+}
+.btn-reserver:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 40px 48px;
+  background: #0d0d1a;
+}
+.feature-card {
+  background: #13132a;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: transform .2s, border-color .2s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #e91e8c44;
+}
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.feature-card h4 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  color: #8b8ba8;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Destinations */
+.destinations {
+  padding: 0 48px 48px;
+  background: #0d0d1a;
+}
+.dest-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.dest-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.dest-card {
+  background: #13132a;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.dest-card:hover {
+  border-color: #e91e8c44;
+  transform: translateY(-2px);
+}
+.dest-ico { font-size: 20px; color: #e91e8c; }
+.dest-name { color: #fff; font-weight: 700; font-size: 14px; }
+.dest-prix { color: #8b8ba8; font-size: 12px; margin-top: 2px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar { padding: 0 16px; }
+  .navbar-links a { font-size: 12px; padding: 6px 8px; }
+  .hero { padding: 40px 20px; }
+  .hero-content h1 { font-size: 32px; }
+  .features { grid-template-columns: 1fr; padding: 20px 16px; }
+  .destinations { padding: 0 16px 32px; }
+  .dest-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .navbar-links { gap: 2px; }
+  .hero::after { display: none; }
+}
