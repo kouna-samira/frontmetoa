@@ -1,14 +1,12 @@
 <!-- Navbar uniquement sur la page d'accueil -->
 <nav class="navbar" *ngIf="isHome()">
   <div class="navbar-brand">
-    <div class="navbar-brand">
-  <img src="assets/logo-metoa.png" alt="METOA" class="navbar-logo" />
-</div>
-    <span class="brand-name">METOA</span>
+   <img src="logo.jpeg" alt="Logo METOA" class="navbar-logo">
   </div>
+
   <div class="navbar-links">
     <a routerLink="/" routerLinkActive="nav-active"
-       [routerLinkActiveOptions]="{exact:true}">Accueil</a>
+       [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
     <a routerLink="/reservations" routerLinkActive="nav-active">Réservations</a>
     <a routerLink="/trajets" routerLinkActive="nav-active">Trajets</a>
     <a href="#">À propos</a>
@@ -21,10 +19,16 @@
   <section class="hero">
     <div class="hero-content">
       <h1>
-        Voyagez<br/>ensemble avec<br/>
+        Voyagez<br />
+        ensemble avec<br />
         <span class="hero-brand">METOA</span>
       </h1>
-      <p>Réservez vos trajets en toute simplicité<br/>et en toute sécurité.</p>
+
+      <p>
+        Réservez vos trajets en toute simplicité<br />
+        et en toute sécurité.
+      </p>
+
       <a class="btn-reserver" routerLink="/reservations">
         Réserver maintenant →
       </a>
@@ -33,23 +37,19 @@
 
   <section class="features">
     <div class="feature-card">
-      <div class="feature-icon">
-        <span>⚡</span>
-      </div>
+      <div class="feature-icon">⚡</div>
       <h4>Réservation rapide</h4>
       <p>Réservez votre trajet en quelques clics seulement.</p>
     </div>
+
     <div class="feature-card">
-      <div class="feature-icon">
-        <span>🛡️</span>
-      </div>
+      <div class="feature-icon">🛡️</div>
       <h4>Paiement sécurisé</h4>
-      <p>Vos paiements sont 100% sécurisés avec METOA.</p>
+      <p>Vos paiements sont 100 % sécurisés avec METOA.</p>
     </div>
+
     <div class="feature-card">
-      <div class="feature-icon">
-        <span>📍</span>
-      </div>
+      <div class="feature-icon">📍</div>
       <h4>Trajets fiables</h4>
       <p>Des trajets fiables avec des conducteurs vérifiés.</p>
     </div>
@@ -57,6 +57,7 @@
 
   <section class="destinations">
     <h3 class="dest-title">Destinations populaires</h3>
+
     <div class="dest-cards">
       <div class="dest-card">
         <span class="dest-ico">📍</span>
@@ -65,6 +66,7 @@
           <div class="dest-prix">À partir de 5 000 FCFA</div>
         </div>
       </div>
+
       <div class="dest-card">
         <span class="dest-ico">📍</span>
         <div>
@@ -72,6 +74,7 @@
           <div class="dest-prix">À partir de 4 000 FCFA</div>
         </div>
       </div>
+
       <div class="dest-card">
         <span class="dest-ico">📍</span>
         <div>
@@ -85,5 +88,5 @@
 
 <!-- Autres pages -->
 <div *ngIf="!isHome()">
-  <router-outlet />
+  <router-outlet></router-outlet>
 </div>

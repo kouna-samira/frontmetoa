@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,9 +11,10 @@ import { CommonModule } from '@angular/common';
 })
 export class AppComponent {
   title = 'FM';
-  currentRoute = '';
+
+  constructor(private router: Router) {}
 
   isHome(): boolean {
-    return window.location.pathname === '/';
+    return this.router.url === '/';
   }
 }

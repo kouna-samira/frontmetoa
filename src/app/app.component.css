@@ -61,6 +61,19 @@
   align-items: center;
   position: relative;
   overflow: hidden;
+
+
+
+   background-image:
+      linear-gradient(to right,
+      rgba(13,13,26,.85) 0%,
+      rgba(13,13,26,.55) 40%,
+      rgba(13,13,26,.15) 100%),
+      url('/voiture.jpeg');
+
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
 }
 .hero::before {
   content: '';
@@ -210,4 +223,25 @@
 @media (max-width: 480px) {
   .navbar-links { gap: 2px; }
   .hero::after { display: none; }
+}
+
+.navbar-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+/* ===== LOGO ===== */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  width: 140px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
 }

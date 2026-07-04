@@ -12,20 +12,4 @@ export class ClientService {
   getAll(): Observable<Client[]> {
     return this.http.get<Client[]>(`${this.base}/get_all_client`);
   }
-
-  getById(id: string): Observable<Client> {
-    return this.http.get<Client>(`${this.base}/get_client_by_id/${id}`);
-  }
-
-  add(client: any): Observable<string> {
-    return this.http.post(`${this.base}/add`, client, { responseType: 'text' });
-  }
-
-  update(id: string, client: any): Observable<string> {
-    return this.http.patch(`${this.base}/update_by_id/${id}`, client, { responseType: 'text' });
-  }
-
-  delete(id: string): Observable<string> {
-    return this.http.delete(`${this.base}/delette_client/${id}`, { responseType: 'text' });
-  }
 }

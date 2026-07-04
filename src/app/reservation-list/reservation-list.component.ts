@@ -42,20 +42,15 @@ export class ReservationListComponent implements OnInit {
 
   applyFilter() {
     this.filtered = this.reservations.filter(r => {
-      const client = `${r.client?.prenom ?? ''} ${r.client?.nom ?? ''}`.toLowerCase();
-      const trajet = `${r.trajet?.depart ?? ''} ${r.trajet?.destination ?? ''}`.toLowerCase();
-      const matchS  = this.search === '' ||
-        client.includes(this.search.toLowerCase()) ||
-        trajet.includes(this.search.toLowerCase());
-      const matchSt = this.filtreStatut === 'Tous les statuts' ||
-        r.statut === this.filtreStatut;
+      const trajet  = `${r.trajet?.depart ?? ''} ${r.trajet?.destination ?? ''}`.toLowerCase();
+      const matchS  = this.search === '' || trajet.includes(this.search.toLowerCase());
+      const matchSt = this.filtreStatut === 'Tous les statuts' || r.statut === this.filtreStatut;
       return matchS && matchSt;
     });
   }
 
   onSearch(val: string)  { this.search = val;       this.applyFilter(); }
   onStatut(val: string)  { this.filtreStatut = val; this.applyFilter(); }
-
   confirmerSuppr(id: string) { this.showConfirmId = id; }
   annulerSuppr()             { this.showConfirmId = null; }
 
@@ -78,14 +73,12 @@ export class ReservationListComponent implements OnInit {
   }
 
   initiales(r: Reservation): string {
-    const p = r.client?.prenom?.[0] ?? '?';
-    const n = r.client?.nom?.[0]    ?? '';
-    return (p + n).toUpperCase();
+    return r.trajet?.depart?.[0]?.toUpperCase() ?? '?';
   }
 
   couleurAvatar(r: Reservation): string {
     const colors = ['#e91e8c','#7c3aed','#2563eb','#059669','#d97706'];
-    const code   = r.client?.nom?.charCodeAt(0) ?? 0;
+    const code   = r.trajet?.depart?.charCodeAt(0) ?? 0;
     return colors[code % colors.length];
   }
 }

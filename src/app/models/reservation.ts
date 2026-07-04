@@ -1,4 +1,3 @@
-import { Client } from './client';
 import { Trajet } from './trajet';
 
 export interface Reservation {
@@ -8,5 +7,4 @@ export interface Reservation {
   prix: number;
   statut?: string;
   trajet: Trajet;
-  client?: Client;
 }

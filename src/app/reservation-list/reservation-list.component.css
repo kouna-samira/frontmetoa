@@ -864,3 +864,12 @@
   margin: 0 auto;
   border-bottom: 1px solid #2a2a4a;
 }
+
+.sidebar-logo-img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+  padding: 10px 16px;
+  display: block;
+  border-bottom: 1px solid #2a2a4a;
+}

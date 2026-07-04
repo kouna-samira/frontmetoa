@@ -1,25 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ReservationService } from '../services/reservation.service';
 import { Reservation } from '../models/reservation';
+import { ReservationSuggestion } from '../models/reservation-suggestion';
 
 @Component({
   selector: 'app-reservation-details',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, DatePipe, RouterLink],
   templateUrl: './reservation-details.component.html',
   styleUrl: './reservation-details.component.css'
 })
 export class ReservationDetailsComponent implements OnInit {
   reservation: Reservation | null = null;
-  loading     = false;
-  message     = '';
-  messageType = '';
-
-  // Pour la suggestion après annulation
-  suggestion: any = null;
-  showConfirm = false;
+  loading      = false;
+  message      = '';
+  messageType  = '';
+  showConfirm  = false;
+  suggestion: ReservationSuggestion | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,24 +29,15 @@ export class ReservationDetailsComponent implements OnInit {
     const id = this.route.snapshot.paramMap.get('id')!;
     this.loading = true;
     this.reservationService.getById(id).subscribe({
-      next: data => {
-        this.reservation = data;
-        this.loading = false;
-      },
-      error: () => {
-        this.showToast('Réservation introuvable', 'error');
-        this.loading = false;
-      }
+      next: data => { this.reservation = data; this.loading = false; },
+      error: ()  => { this.showToast('Réservation introuvable', 'error'); this.loading = false; }
     });
   }
 
   initiales(): string {
-    const p = this.reservation?.client?.prenom?.[0] ?? '?';
-    const n = this.reservation?.client?.nom?.[0]    ?? '';
-    return (p + n).toUpperCase();
+    return this.reservation?.trajet?.depart?.[0]?.toUpperCase() ?? '?';
   }
 
-  // Annuler + suggestion de trajet alternatif
   confirmerAnnulation() { this.showConfirm = true; }
   annulerAction()       { this.showConfirm = false; }
 
@@ -56,15 +46,15 @@ export class ReservationDetailsComponent implements OnInit {
     this.loading = true;
     this.reservationService.annulerEtSuggere(this.reservation.idReservation)
       .subscribe({
-        next: (data) => {
+        next: data => {
           this.suggestion  = data;
           this.showConfirm = false;
           this.loading     = false;
           this.showToast('Réservation annulée avec succès', 'info');
         },
         error: () => {
-          this.showToast('Erreur lors de l\'annulation', 'error');
-          this.loading = false;
+          this.showToast('Erreur annulation', 'error');
+          this.loading     = false;
           this.showConfirm = false;
         }
       });

@@ -25,11 +25,9 @@ export class ReservationService {
     return this.http.post<void>(`${this.base}/add`, null, { params });
   }
 
-
   update(id: string, payload: any): Observable<any> {
     return this.http.put<any>(`${this.base}/update/${id}`, payload);
   }
-
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.base}/delete_/${id}`);
@@ -37,7 +35,7 @@ export class ReservationService {
 
   annulerEtSuggere(id: string): Observable<ReservationSuggestion> {
     return this.http.patch<ReservationSuggestion>(
-      `${this.base}/annuler suggestion/${id}`, {}
+      `${this.base}/annuler%20suggestion/${id}`, {}
     );
   }
 }

@@ -16,17 +16,15 @@ import { Trajet }             from '../models/trajet';
   styleUrl: './reservation-add.component.css'
 })
 export class ReservationAddComponent implements OnInit {
-
-  clients:  Client[] = [];
-  trajets:  Trajet[] = [];
-  loading   = false;
-  message   = '';
+  clients:    Client[] = [];
+  trajets:    Trajet[] = [];
+  loading     = false;
+  message     = '';
   messageType = '';
 
-  // Modèle du formulaire — APPROCHE 1 : Template-driven
   formModel = {
-    clientId:    '',
-    trajetId:    '',
+    clientId:     '',
+    trajetId:     '',
     nombrePlaces: 1
   };
 
@@ -38,19 +36,16 @@ export class ReservationAddComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Charger les clients depuis l'API
     this.clientService.getAll().subscribe({
-      next: data  => this.clients = data,
-      error: ()   => this.showToast('Erreur chargement clients', 'error')
+      next: data => this.clients = data,
+      error: ()  => this.showToast('Erreur chargement clients', 'error')
     });
-    // Charger les trajets depuis l'API
     this.trajetService.getAll().subscribe({
-      next: data  => this.trajets = data,
-      error: ()   => this.showToast('Erreur chargement trajets', 'error')
+      next: data => this.trajets = data,
+      error: ()  => this.showToast('Erreur chargement trajets', 'error')
     });
   }
 
-  // Calcul automatique du prix estimé
   get trajetSelectionne(): Trajet | undefined {
     return this.trajets.find(t => t.idTrajet === this.formModel.trajetId);
   }
@@ -61,14 +56,9 @@ export class ReservationAddComponent implements OnInit {
       : 0;
   }
 
-  decrementer() {
-    if (this.formModel.nombrePlaces > 1) this.formModel.nombrePlaces--;
-  }
-  incrementer() {
-    this.formModel.nombrePlaces++;
-  }
+  decrementer() { if (this.formModel.nombrePlaces > 1) this.formModel.nombrePlaces--; }
+  incrementer() { this.formModel.nombrePlaces++; }
 
-  // Soumission du formulaire
   onSubmit(form: NgForm) {
     if (form.invalid) return;
     this.loading = true;
@@ -83,7 +73,7 @@ export class ReservationAddComponent implements OnInit {
         setTimeout(() => this.router.navigate(['/reservations']), 1500);
       },
       error: (err: any) => {
-        this.showToast(err.error?.message || 'Erreur lors de la création', 'error');
+        this.showToast(err.error?.message || 'Erreur création', 'error');
         this.loading = false;
       }
     });

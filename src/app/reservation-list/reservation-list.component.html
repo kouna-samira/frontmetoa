@@ -16,7 +16,7 @@
     <button (click)="message = ''">×</button>
   </div>
 
-  <!-- MODAL ANNULATION -->
+  <!-- MODAL -->
   <div class="modal-overlay" *ngIf="showConfirmId !== null">
     <div class="modal-box">
       <div class="modal-warning-icon">
@@ -26,28 +26,19 @@
       <p>Voulez-vous vraiment annuler cette réservation ?</p>
       <small>Cette action est irréversible.</small>
       <div class="modal-actions">
-        <button class="btn-confirm" (click)="supprimer()">
-          Oui, annuler
-        </button>
-        <button class="btn-cancel" (click)="annulerSuppr()">
-          Non, garder
-        </button>
+        <button class="btn-confirm" (click)="supprimer()">Oui, annuler</button>
+        <button class="btn-cancel"  (click)="annulerSuppr()">Non, garder</button>
       </div>
     </div>
   </div>
 
-  <!-- SIDEBAR VERTICALE -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-brand">
-     <div class="sidebar-brand">
-  <img src="assets/logo-metoa.png" alt="METOA" class="sidebar-logo-img" />
-</div>
-      <span class="brand-name">METOA</span>
+      <img src="assets/WhatsApp Image 2026-03-18 at 17.00.30.jpeg"
+           alt="METOA" class="sidebar-logo-img" />
     </div>
     <nav class="sidebar-menu">
-      <a class="menu-item" routerLink="/dashboard">
-        <i class="bi bi-house"></i><span>Tableau de bord</span>
-      </a>
       <a class="menu-item active" routerLink="/reservations">
         <i class="bi bi-calendar-check"></i><span>Réservations</span>
       </a>
@@ -63,19 +54,14 @@
       <a class="menu-item" routerLink="/paiements">
         <i class="bi bi-credit-card"></i><span>Paiements</span>
       </a>
-      <a class="menu-item" routerLink="/profil">
-        <i class="bi bi-person"></i><span>Profil</span>
-      </a>
-      <a class="menu-item logout" routerLink="/login">
+      <a class="menu-item logout" routerLink="/">
         <i class="bi bi-box-arrow-left"></i><span>Déconnexion</span>
       </a>
     </nav>
   </aside>
 
-  <!-- CONTENU PRINCIPAL -->
+  <!-- CONTENU -->
   <main class="content">
-
-    <!-- Header -->
     <div class="content-header">
       <div>
         <h2 class="content-title">Gestion des Réservations</h2>
@@ -86,7 +72,7 @@
       </a>
     </div>
 
-    <!-- Barre recherche + filtre -->
+    <!-- Recherche + filtre -->
     <div class="search-bar">
       <div class="search-input-wrap">
         <i class="bi bi-search search-ico"></i>
@@ -119,7 +105,6 @@
           <thead>
             <tr>
               <th>ID</th>
-              <th>Client</th>
               <th>Trajet</th>
               <th>Places</th>
               <th>Prix</th>
@@ -138,14 +123,13 @@
                   </div>
                   <div>
                     <div class="client-name">
-                      {{ r.client?.prenom }} {{ r.client?.nom }}
+                      {{ r.trajet.depart }} → {{ r.trajet.destination }}
                     </div>
-                    <div class="client-email">{{ r.client?.email }}</div>
+                    <div class="client-email">
+                      {{ r.trajet.dateTrajet | date:'dd/MM/yyyy' }}
+                    </div>
                   </div>
                 </div>
-              </td>
-              <td class="td-trajet">
-                {{ r.trajet.depart }} → {{ r.trajet.destination }}
               </td>
               <td class="td-center">{{ r.nombrePlaces }}</td>
               <td class="td-prix">{{ r.prix | number }} FCFA</td>
@@ -180,7 +164,7 @@
               </td>
             </tr>
             <tr *ngIf="filtered.length === 0">
-              <td colspan="8" class="empty-row">
+              <td colspan="7" class="empty-row">
                 <i class="bi bi-inbox"></i>
                 <span>Aucune réservation trouvée</span>
               </td>
@@ -188,12 +172,9 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Pagination -->
       <div class="pagination-bar">
         <span class="pag-info">
-          Affichage de 1 à {{ filtered.length }}
-          sur {{ filtered.length }} réservations
+          {{ filtered.length }} réservation(s) trouvée(s)
         </span>
         <div class="pag-btns">
           <button class="pag-btn">‹</button>
@@ -202,6 +183,5 @@
         </div>
       </div>
     </div>
-
   </main>
 </div>
